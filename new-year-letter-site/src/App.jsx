@@ -370,7 +370,7 @@ function App() {
         <section className="memories-section section-wrap" id="memories">
           <div className="section-heading centered-heading">
             <span className="eyebrow">02 · LITTLE MOMENTS, KEPT HERE</span>
-            <h2>Some of my <em>favourites.</em></h2>
+            <h2>Some of my <em>favourites.(ofc they're only few rn)</em></h2>
             <p>{content.memoriesIntro}</p>
           </div>
           <div className="memory-grid">
