@@ -1,5 +1,4 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
@@ -13,13 +12,11 @@ const firebaseConfig = {
 
 export const firebaseReady = Object.values(firebaseConfig).every(Boolean);
 
-let auth = null;
 let db = null;
 
 if (firebaseReady) {
   const app = initializeApp(firebaseConfig);
-  auth = getAuth(app);
   db = getFirestore(app);
 }
 
-export { auth, db };
+export { db };

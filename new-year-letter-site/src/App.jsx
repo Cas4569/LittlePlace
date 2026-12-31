@@ -8,30 +8,35 @@ import {
   serverTimestamp,
 } from 'firebase/firestore';
 import {
-  onAuthStateChanged,
-  signInWithEmailAndPassword,
-  signOut,
-} from 'firebase/auth';
-import {
   ArrowDown,
   ArrowLeft,
   ArrowRight,
   BookHeart,
   Check,
   Heart,
-  LockKeyhole,
   Mail,
   Play,
   Send,
   Sparkles,
 } from 'lucide-react';
 import { siteContent as content } from './content.js';
-import { auth, db, firebaseReady } from './firebase.js';
+import { db, firebaseReady } from './firebase.js';
 
 const LOCAL_KEY = 'little-place-for-us-letters-v1';
 const MUSIC_START_TIME = 3 * 60 + 22;
 const MUSIC_SEGMENT_END_TIME = 4 * 60 + 28;
 const MUSIC_SOURCE = '/Harry_Styles_-_Coming_Up_Roses_(mp3.pm).m4a';
+const authoredLetter = {
+  id: 'authored-letter',
+  title: content.letterTitle,
+  senderName: content.senderName,
+  message: [
+    content.letterSalutation,
+    ...content.letterParagraphs,
+    `${content.letterSignOff}\n${content.senderName}`,
+  ].filter(Boolean).join('\n\n'),
+  createdAt: content.letterDate,
+};
 
 function formatDate(value) {
   if (!value) return 'Just now';
@@ -74,20 +79,12 @@ function App() {
   const [saveError, setSaveError] = useState('');
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [selectedArchiveLetter, setSelectedArchiveLetter] = useState(null);
-  const [archiveEmail, setArchiveEmail] = useState('');
-  const [archivePassword, setArchivePassword] = useState('');
-  const [user, setUser] = useState(null);
   const [archiveLetters, setArchiveLetters] = useState([]);
-  const [archiveLoading, setArchiveLoading] = useState(false);
+  const [archiveLoading, setArchiveLoading] = useState(firebaseReady);
   const [archiveError, setArchiveError] = useState('');
 
   useEffect(() => {
     if (!firebaseReady) return undefined;
-    return onAuthStateChanged(auth, setUser);
-  }, []);
-
-  useEffect(() => {
-    if (!user || !firebaseReady) return;
     let active = true;
     async function loadLetters() {
       setArchiveLoading(true);
@@ -106,13 +103,14 @@ function App() {
     }
     loadLetters();
     return () => { active = false; };
-  }, [user]);
+  }, []);
 
   const localLetters = useMemo(() => getLocalLetters(), [saved, archiveOpen]);
   const archiveEntries = useMemo(() => (
-    firebaseReady
-      ? archiveLetters
-      : [...localLetters].sort((first, second) => getTimestamp(second.createdAt) - getTimestamp(first.createdAt))
+    [
+      authoredLetter,
+      ...(firebaseReady ? archiveLetters : localLetters),
+    ].sort((first, second) => getTimestamp(second.createdAt) - getTimestamp(first.createdAt))
   ), [archiveLetters, localLetters]);
 
   async function submitReply(event) {
@@ -154,19 +152,8 @@ function App() {
     }
   }
 
-  async function loginToArchive(event) {
-    event.preventDefault();
-    setArchiveError('');
-    try {
-      await signInWithEmailAndPassword(auth, archiveEmail.trim(), archivePassword);
-      setArchivePassword('');
-    } catch (error) {
-      setArchiveError('Could not sign in. Check the email and password, then try again.');
-    }
-  }
-
   async function refreshArchive() {
-    if (!firebaseReady || !user) return;
+    if (!firebaseReady) return;
     setArchiveLoading(true);
     setArchiveError('');
     try {
@@ -324,7 +311,7 @@ function App() {
             <button onClick={() => scrollTo('your-turn')}>Your turn</button>
           </nav>
           <button className="archive-link" onClick={openArchive}>
-            <LockKeyhole size={14} /> Our archive
+            <BookHeart size={14} /> Our archive
           </button>
         </header>
 
@@ -455,7 +442,7 @@ function App() {
               <span className="eyebrow">03 · NOW, YOUR TURN</span>
               <h2>{content.replyTitle}.</h2>
               <p>{content.replyIntro}</p>
-              <p className="reply-small-note">It will be saved in our little archive, so we can come back to it.</p>
+              <p className="reply-small-note">It will be saved in our little archive, so we can come back to it. Anyone with the website link can read and add letters.</p>
             </div>
             <form className="reply-form" onSubmit={submitReply}>
               <label htmlFor="reply-name">Your name</label>
@@ -479,7 +466,7 @@ function App() {
           <div className="footer-heart"><Heart size={18} fill="currentColor" /></div>
           <p className="script">Here's to all the pages still unwritten.</p>
           <span>{content.senderName} · {content.year}</span>
-          <button className="footer-archive" onClick={openArchive}><LockKeyhole size={13} /> Open our archive</button>
+          <button className="footer-archive" onClick={openArchive}><BookHeart size={13} /> Open our archive</button>
         </footer>
       </div>
 
@@ -502,44 +489,33 @@ function App() {
           <div className="archive-page-content">
             <div className="archive-heading">
               <div className="archive-page-icon"><BookHeart size={24} /></div>
-              <span className="eyebrow">A PRIVATE LITTLE COLLECTION</span>
-              <h1 id="archive-title">{selectedArchiveLetter ? `A letter from ${selectedArchiveLetter.senderName}` : 'Our letters'}</h1>
+              <span className="eyebrow">OUR LITTLE COLLECTION OF LETTERS</span>
+              <h1 id="archive-title">{selectedArchiveLetter ? selectedArchiveLetter.title || `A letter from ${selectedArchiveLetter.senderName}` : 'Our letters'}</h1>
             </div>
 
             {!firebaseReady && !selectedArchiveLetter && (
               <p className="archive-description">This is a local preview. Letters saved on this browser will appear here. Connect Firebase to share the archive across devices.</p>
             )}
 
-            {firebaseReady && user && !selectedArchiveLetter && (
+            {firebaseReady && !selectedArchiveLetter && (
               <>
-                <p className="archive-description">Signed in as {user.email}. These letters are visible only to the two accounts allowed in your Firestore rules.</p>
+                <p className="archive-description">Anyone with the website link can read the letters in this archive.</p>
                 <div className="archive-actions">
                   <button className="text-link" onClick={refreshArchive}>Refresh archive <ArrowRight size={14} /></button>
-                  <button className="text-link" onClick={() => signOut(auth)}>Sign out</button>
                 </div>
               </>
             )}
 
-            {firebaseReady && !user && (
-              <>
-                <p className="archive-description">The archive is just for the two of you. Sign in with one of your invited accounts.</p>
-                <form className="archive-login archive-login-card" onSubmit={loginToArchive}>
-                  <label htmlFor="archive-email">Email</label>
-                  <input id="archive-email" type="email" value={archiveEmail} onChange={(event) => setArchiveEmail(event.target.value)} autoComplete="username" required />
-                  <label htmlFor="archive-password">Password</label>
-                  <input id="archive-password" type="password" value={archivePassword} onChange={(event) => setArchivePassword(event.target.value)} autoComplete="current-password" required />
-                  <button className="button button-dark" type="submit">Open our letters <ArrowRight size={15} /></button>
-                </form>
-              </>
-            )}
-
             {archiveError && <p className="form-error archive-error" role="alert">{archiveError}</p>}
-            {firebaseReady && user && archiveLoading && !selectedArchiveLetter && <p className="empty-archive">Opening your letters...</p>}
-            {(!firebaseReady || user) && !archiveLoading && !archiveError && (
+            {firebaseReady && archiveLoading && !selectedArchiveLetter && <p className="empty-archive">Opening your letters...</p>}
+            {(!firebaseReady || !archiveLoading) && (
               selectedArchiveLetter ? (
                 <article className="archive-letter-detail">
                   <div className="archive-letter-detail-meta">
-                    <strong>{selectedArchiveLetter.senderName}</strong>
+                    <span className="archive-letter-sender">
+                      <span className="archive-letter-from">from</span>
+                      <strong>{selectedArchiveLetter.senderName}</strong>
+                    </span>
                     <time>{formatDate(selectedArchiveLetter.createdAt)}</time>
                   </div>
                   <p>{selectedArchiveLetter.message}</p>
@@ -556,7 +532,10 @@ function App() {
                       aria-label={`Open letter from ${letter.senderName}, ${formatDate(letter.createdAt)}`}
                     >
                       <span className="archive-letter-preview-meta">
-                        <strong>{letter.senderName}</strong>
+                        <span className="archive-letter-sender">
+                          <span className="archive-letter-from">from</span>
+                          <strong>{letter.senderName}</strong>
+                        </span>
                         <time>{formatDate(letter.createdAt)}</time>
                       </span>
                       <span className="archive-letter-preview-message">{getLetterPreview(letter.message)}</span>

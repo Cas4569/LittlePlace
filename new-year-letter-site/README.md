@@ -51,22 +51,20 @@ For the video to play, open its sharing settings in Google Drive and set **Gener
 ## 4. Local preview versus shared letters
 
 Without Firebase configuration, the page runs in local preview mode. Replies are saved to the browser's local storage on that device only. This is useful for testing, but it does **not** sync to her phone or your phone.
-The **Our archive** button opens a full-page archive. Each saved letter appears with its date and a short preview; selecting it opens the complete letter.
+The **Our archive** button opens a full-page archive. Your original letter and each submitted reply appear with a date and short preview; selecting one opens the complete letter.
 
-To sync letters and protect the archive, connect Firebase:
+To sync letters with Firebase without requiring sign-in:
 
 1. Create a project at https://console.firebase.google.com/.
 2. Add a Web app and copy its Firebase configuration.
-3. Create a **Cloud Firestore** database.
-4. In **Authentication → Sign-in method**, enable **Email/Password**.
-5. In **Authentication → Users**, create the two accounts that should be allowed to read the archive. Copy both user UIDs.
-6. Open `firestore.rules`, replace `PASTE_FIRST_USER_UID_HERE` and `PASTE_SECOND_USER_UID_HERE` with the two UIDs, then publish the rules in the Firestore Rules tab.
-7. Copy `.env.example` to `.env.local` and fill in the six Firebase values from the Web app configuration.
-8. Stop and restart Vite after adding the environment file (`Ctrl+C`, then `npm run dev`).
+3. Create a **Cloud Firestore** database in Production mode.
+4. Open the Firestore **Rules** tab, replace its rules with the contents of `firestore.rules`, and publish them.
+5. Copy `.env.example` to `.env.local` and fill in the six Firebase values from the Web app configuration.
+6. Stop and restart Vite after adding the environment file (`Ctrl+C`, then `npm run dev`).
 
-The reply form can create a letter, but it cannot read, edit, or delete letters. Only the two approved Firebase accounts can read the archive. The archive itself is behind sign-in.
+No Authentication setup or archive accounts are required. The reply form can create letters, and the archive can read them, but letters cannot be edited or deleted from the website.
 
-**Privacy note:** The main website and the first letter are visible to anyone who has the deployed URL. The archive is restricted by Firebase Authentication and Firestore rules. Do not put passwords, private account details, or anything you would not want someone with the URL to read into `src/content.js`.
+**Privacy note:** The main website and archive are readable by anyone who has the deployed URL. Anyone with the URL can also submit a letter. Firestore rules validate the letter fields and size, but do not limit how often someone can submit. Do not put passwords, private account details, or anything you would not want someone with the URL to read into the website.
 
 ## 5. Build and deploy
 
@@ -77,8 +75,8 @@ npm run build
 npm run preview
 ```
 
-When you're ready, deploy the project to Vercel. Add the same six Firebase environment variables in Vercel's project settings. Test the reply form and both archive logins on the live URL before making the QR code.
+When you're ready, deploy the project to Vercel. Add the same six Firebase environment variables in Vercel's project settings. Test the reply form and public archive on the live URL before making the QR code.
 
 ## 6. Keeping the letters
 
-Firestore stores submitted letters online. The website intentionally does not expose update/delete controls. Still, no hosting provider can promise literal forever-storage: periodically export or back up the Firestore data. Keep the Firebase account secure and make sure both of you can access the archive accounts.
+Firestore stores submitted letters online. The website intentionally does not expose update/delete controls. Still, no hosting provider can promise literal forever-storage: periodically export or back up the Firestore data. Keep the Firebase project account secure.

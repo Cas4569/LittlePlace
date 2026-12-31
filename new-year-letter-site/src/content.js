@@ -16,7 +16,7 @@ export const siteContent = {
 
 I love that when i mention something which bothers me, you do work on it. I love all the efforts you put in, i love when you call me at the most random times. humesha karna. Kuch jyada hi i love likh diya fir bhi bolegi "you hate me ig"
 
-I feel great being your first kiss and I intend on being your first and last in everything baby.Stay the beautiful person you are my gorgeous princess. Sab issues tere life mei phur hojaye. Just remember whatever happens, good or bad, im always there for you, and if im not, just call me. Trying to become a better boyfriend for you aswell , my love. 
+I feel great being your first kiss and I intend on being your first and last in everything baby.Stay the beautiful person you are my gorgeous princess. Sab issues tere life mei phur hojaye. Just remember whatever happens, good or bad, im always there for you, and if im not, just call me and beat the shit outta me. Trying to become a better boyfriend for you aswell , my love. 
 
 AND, I love you baby , ALWAYS and FOREVER. 
 
