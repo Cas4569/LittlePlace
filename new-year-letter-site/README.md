@@ -37,16 +37,12 @@ The letter currently contains sample prompts, not a finished personal letter. Re
 
 ## 3. Your photos and video
 
-The two uploaded photos are already in:
+The uploaded photos are already in:
 
 - `public/images/photo-booth-collage.webp`
 - `public/images/metro-mirror.webp`
 
-The Google Drive video is embedded in `src/content.js`. It uses this preview URL:
-
-`https://drive.google.com/file/d/1xWybF1TF3VCd-9yRt-XUmnomP-gaVKYl/preview`
-
-For the video to play, open its sharing settings in Google Drive and set **General access → Anyone with the link → Viewer**. The website's iframe cannot bypass a private Drive file's permissions. If you prefer not to make the Drive file link-accessible, download the video and place it in `public/videos/`, then I can update the website to play the local video instead.
+The video is served locally from `public/WhatsApp Video 2026-12-31 at 1.56.22 PM.mp4` with native playback controls for mobile browsers.
 
 ## 4. Local preview versus shared letters
 

@@ -32,9 +32,6 @@ AND, I love you baby , ALWAYS and FOREVER.
   mirrorCaption: 'Us, somewhere in the middle of an ordinary day(Defintely not kissing in front of Buddha here)',
   videoTitle: 'One more little memory',
   videoCaption: 'A moment in motion, saved here for us.',
-  // This is the Drive file's preview URL. The file must be shared as
-  // “Anyone with the link” → “Viewer” for the embedded player to work.
-  videoEmbedUrl: 'https://drive.google.com/file/d/1xWybF1TF3VCd-9yRt-XUmnomP-gaVKYl/preview',
   replyTitle: 'Now, your turn',
   replyIntro: 'I have left my words here for you. Whenever you feel like it, leave some of yours for me.',
   replyPlaceholder: 'Write whatever is on your mind. There is no perfect way to say it...',

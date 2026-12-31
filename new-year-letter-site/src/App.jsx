@@ -422,14 +422,13 @@ function App() {
               <p>{content.videoCaption}</p>
             </div>
             <div className="video-frame">
-              <iframe
-                src={content.videoEmbedUrl}
-                title="A video memory"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-              />
+              <video controls playsInline preload="metadata" aria-label={content.videoTitle}>
+                <source
+                  src="/WhatsApp%20Video%202026-12-31%20at%201.56.22%20PM.mp4"
+                  type="video/mp4"
+                />
+                Your browser could not play this video.
+              </video>
             </div>
             
           </div>
