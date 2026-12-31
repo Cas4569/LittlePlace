@@ -442,7 +442,7 @@ function App() {
               <span className="eyebrow">03 · NOW, YOUR TURN</span>
               <h2>{content.replyTitle}.</h2>
               <p>{content.replyIntro}</p>
-              <p className="reply-small-note">It will be saved in our little archive, so we can come back to it. Anyone with the website link can read and add letters.</p>
+              <p className="reply-small-note">It will be saved in our little archive, so we can come back to it.</p>
             </div>
             <form className="reply-form" onSubmit={submitReply}>
               <label htmlFor="reply-name">Your name</label>
