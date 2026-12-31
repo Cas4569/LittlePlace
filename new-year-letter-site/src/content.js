@@ -3,7 +3,7 @@
 
 export const siteContent = {
   siteTitle: 'A little place for us',
-  recipientName: 'My Kia',
+  recipientName: 'My Jaanu',
   senderName: 'Your Cheeku',
   year: '2027',
   openingLine: 'Happy New Year, my favourite person.',
