@@ -498,7 +498,7 @@ function App() {
 
             {firebaseReady && !selectedArchiveLetter && (
               <>
-                <p className="archive-description">Anyone with the website link can read the letters in this archive.</p>
+                
                 <div className="archive-actions">
                   <button className="text-link" onClick={refreshArchive}>Refresh archive <ArrowRight size={14} /></button>
                 </div>
